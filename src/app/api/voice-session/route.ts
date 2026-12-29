@@ -47,6 +47,11 @@ Contexto do visitante:
 ${company ? `- Empresa: ${company}` : ""}
 ${pain ? `- Dor/necessidade: ${pain}` : ""}`;
 
+    const sanitizedInstructions = contextPrompt
+      .replace(/\r?\n/g, " ")
+      .replace(/"/g, "'")
+      .replace(/[^\x20-\x7E]/g, "");
+
     const openaiResponse = await fetch(
       "https://api.openai.com/v1/realtime/sessions",
       {
@@ -56,7 +61,7 @@ ${pain ? `- Dor/necessidade: ${pain}` : ""}`;
           "Content-Type": "application/sdp",
           "OpenAI-Beta": "realtime=v1",
           "OpenAI-Realtime-Model": "gpt-4o-realtime-preview",
-          "OpenAI-Realtime-Instructions": contextPrompt,
+          "OpenAI-Realtime-Instructions": sanitizedInstructions,
           "OpenAI-Realtime-Voice": "alloy",
           "OpenAI-Realtime-Input-Audio-Transcription-Model": "gpt-4o-mini-transcribe",
           "OpenAI-Realtime-Turn-Detection": JSON.stringify({
