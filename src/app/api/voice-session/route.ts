@@ -21,6 +21,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: rateCheck.reason }, { status: 429 });
     }
 
+    if (!process.env.OPENAI_API_KEY) {
+      return NextResponse.json(
+        { error: "OPENAI_API_KEY não configurada" },
+        { status: 500 }
+      );
+    }
+
     const { sdpOffer, name, phone, company, pain } = await req.json();
 
     if (!sdpOffer || !name || !phone) {
@@ -95,9 +102,10 @@ ${pain ? `- Dor/necessidade: ${pain}` : ""}`;
       },
     });
   } catch (error) {
-    console.error("voice-session error:", error);
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("voice-session error:", msg);
     return NextResponse.json(
-      { error: "Erro interno do servidor" },
+      { error: `Erro: ${msg}` },
       { status: 500 }
     );
   }
