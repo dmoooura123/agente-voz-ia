@@ -79,7 +79,7 @@ ${pain ? `- Dor/necessidade: ${pain}` : ""}`;
       const errorText = await openaiResponse.text();
       console.error("OpenAI error:", openaiResponse.status, errorText);
       return NextResponse.json(
-        { error: "Falha ao conectar com o agente de voz" },
+        { error: `OpenAI ${openaiResponse.status}: ${errorText.substring(0, 200)}` },
         { status: 502 }
       );
     }
