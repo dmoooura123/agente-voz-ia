@@ -21,7 +21,7 @@ export default function Home() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const HARD_TIMEOUT = 420_000;
-  const IDLE_TIMEOUT = 45_000;
+  const IDLE_TIMEOUT = 300_000;
 
   const cleanup = useCallback(async (sendEnd = true) => {
     if (timerRef.current) clearInterval(timerRef.current);
