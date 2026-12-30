@@ -21,7 +21,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: rateCheck.reason }, { status: 429 });
     }
 
-    if (!process.env.OPENAI_API_KEY) {
+    const apiKey = process.env.OPENAI_API_KEY || process.env.CHAVE_API_OPENAI;
+    if (!apiKey) {
       return NextResponse.json(
         { error: "OPENAI_API_KEY não configurada" },
         { status: 500 }
@@ -57,7 +58,7 @@ ${pain ? `- Dor/necessidade: ${pain}` : ""}`;
       {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+          Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/sdp",
           "OpenAI-Beta": "realtime=v1",
           "OpenAI-Realtime-Model": "gpt-4o-realtime-preview",
