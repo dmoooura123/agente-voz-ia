@@ -61,7 +61,7 @@ ${pain ? `- Dor/necessidade: ${pain}` : ""}`;
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/sdp",
           "OpenAI-Beta": "realtime=v1",
-          "OpenAI-Realtime-Model": "gpt-4o-realtime-preview",
+          "OpenAI-Realtime-Model": "gpt-realtime",
           "OpenAI-Realtime-Instructions": sanitizedInstructions,
           "OpenAI-Realtime-Voice": "alloy",
           "OpenAI-Realtime-Input-Audio-Transcription-Model": "gpt-4o-mini-transcribe",
