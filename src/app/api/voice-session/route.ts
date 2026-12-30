@@ -48,8 +48,9 @@ Contexto do visitante:
 ${company ? `- Empresa: ${company}` : ""}
 ${pain ? `- Dor/necessidade: ${pain}` : ""}`;
 
+    const model = "gpt-realtime-mini";
     const openaiResponse = await fetch(
-      "https://api.openai.com/v1/realtime/calls",
+      `https://api.openai.com/v1/realtime/calls?model=${model}`,
       {
         method: "POST",
         headers: {
